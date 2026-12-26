@@ -4,8 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Diiri James Amunoni</title>
-<meta name="claude:search" content="Personal portfolio website of a software developer in Uganda who builds mobile apps, web systems and GSM devices. Shows featured work with drawn device illustrations, more projects, experience, services and contact links. Sky blue and yellow design with a large portrait photo, typing text and scroll animations.">
+<meta name="claude:search" content="Personal portfolio website of a software developer in Uganda who builds mobile apps, web systems and GSM devices. Shows featured work with drawn device illustrations, more projects, experience, services and contact links. Sky blue and yellow design with an arch-framed portrait photo, typing text and scroll animations.">
 <meta name="description" content="Diiri James Amunoni, software developer in Uganda. Mobile apps, web systems and GSM devices for health, education, security and business.">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta name="theme-color" content="#93cdec">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
@@ -47,13 +50,20 @@ nav .logo{font:700 26px "Familjen Grotesk",sans-serif}
 .shape:nth-child(1){width:90px;height:90px;top:16%;right:9%}.shape:nth-child(2){width:150px;height:150px;bottom:7%;right:16%;animation-delay:2s}.shape:nth-child(3){width:64px;height:64px;bottom:9%;left:12%;animation-delay:4s}
 .say{position:relative;animation:fadeInUp 1.2s ease-out}
 #type{font:700 clamp(20px,2.2vw,28px)/1.25 "Familjen Grotesk",sans-serif;margin:18px 0 0!important;min-height:2.5em;max-width:none!important}#type i{display:inline-block;width:3px;height:1em;background:var(--ink);margin-left:3px;vertical-align:-.12em;animation:blink .7s infinite}
-.photo{overflow:hidden}
+/* Framed portrait: yellow arch behind, dark outline in front, photo in a white mount */
+.photo{display:grid;place-items:center;padding:112px max(5vw,48px) 64px 24px}
+.frame{position:relative;width:min(100%,430px);aspect-ratio:4/5;animation:pulse 6s ease-in-out infinite}
+.frame::before,.frame::after,.frame img{border-radius:50% 50% 28px 28px/40% 40% 28px 28px}
+.frame::before,.frame::after{content:"";position:absolute;inset:0;transition:transform .5s}
+.frame::before{background:var(--sun);transform:translate(26px,22px)}
+.frame::after{border:3px solid var(--ink);transform:translate(-18px,-16px);pointer-events:none}
+.photo:hover .frame::before{transform:translate(12px,10px)}.photo:hover .frame::after{transform:translate(-8px,-7px)}
 .say{margin:auto 0;padding:40px 0 0}
 h1{font-size:clamp(40px,5.6vw,72px);letter-spacing:-.02em}
 .say p{font-size:clamp(18px,1.7vw,21px);margin:8px 0 30px;max-width:36ch}
 .act{display:flex;flex-wrap:wrap;gap:12px}
-.hero img{width:100%;height:100%;object-fit:cover;object-position:60% 30%;display:block;max-height:900px;animation:pulse 6s ease-in-out infinite}
-@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.left{padding:80px 16px 32px}#menu{display:block}.links{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;gap:0;padding:4px 16px 14px;background:var(--sky);box-shadow:0 12px 18px #231d2c40}.links.open{display:flex}.say{padding-top:20px}.hero img{height:96vw}}
+.frame img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:62% 0;display:block;border:10px solid #fff;box-shadow:0 18px 40px #231d2c4d}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.left{padding:80px 16px 32px}#menu{display:block}.links{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;gap:0;padding:4px 16px 14px;background:var(--sky);box-shadow:0 12px 18px #231d2c40}.links.open{display:flex}.say{padding-top:20px}.photo{padding:26px 44px 64px}.frame{width:min(100%,330px)}}
 </style>
 <nav aria-label="Main"><div class="in">
   <a class="logo" href="#top" aria-label="Diiri James Amunoni, back to top">DJA</a>
@@ -70,7 +80,7 @@ h1{font-size:clamp(40px,5.6vw,72px);letter-spacing:-.02em}
       <div class="act"><a class="btn sun" href="https://wa.me/256708757822">WhatsApp me</a><a class="btn" href="#work">See my work</a></div>
     </div>
   </div>
-  <div class="photo"><img src="portrait.jpg" alt="Diiri James Amunoni, seated, wearing glasses and a dark sweater over a blue collar"></div>
+  <div class="photo"><div class="frame"><img src="portrait.jpg" alt="Diiri James Amunoni, seated, wearing glasses and a dark sweater over a blue collar"></div></div>
 </header>
 
 <style>
